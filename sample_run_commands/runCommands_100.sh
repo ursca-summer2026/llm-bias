@@ -89,8 +89,6 @@ uv run llm-bias query \
   --max-tokens 500
 
 
-
-```bash
 model="deepseek-r1"
 runs="100"
 echo "Model $model"
@@ -101,9 +99,7 @@ uv run llm-bias query \
   --runs ${runs} \
   --output 0_out/runs_${runs}-model_${model} \
   --max-tokens 500
-```
 
-```bash
 model="gemma4"
 runs="100"
 echo "Model $model"
@@ -114,4 +110,3 @@ uv run llm-bias query \
   --runs ${runs} \
   --output 0_out/runs_${runs}-model_${model} \
   --max-tokens 500
-```
