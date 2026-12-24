@@ -17,6 +17,7 @@ if str(dashboard_dir) not in sys.path:
 
 from components.charts import create_line_chart, PRONOUN_COLORS
 from components.help import show_help_sidebar, show_metric_explanation
+from components.plot_options import plot_title_option, show_plotly
 
 st.set_page_config(page_title="Time Series Analysis", page_icon="📈", layout="wide")
 
@@ -32,6 +33,7 @@ data = st.session_state.data
 
 # Sidebar
 show_help_sidebar()
+include_plot_options = plot_title_option()
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### Analysis Options")
@@ -77,7 +79,7 @@ if not has_timestamp:
                 color_discrete_map=PRONOUN_COLORS
             )
             fig.update_layout(height=400)
-            st.plotly_chart(fig, use_container_width=True)
+            show_plotly(fig, {"Model base": model_base, "Filters": "None"}, include_plot_options)
     else:
         st.info("No model version information found in the data.")
     
@@ -152,6 +154,15 @@ time_agg = st.sidebar.selectbox(
     ["Day", "Week", "Month"],
     help="How to group data points"
 )
+plot_options = {
+    "Analysis Type": analysis_type,
+    "Select Date Range": list(date_range),
+    "Date filter applied": len(date_range) == 2,
+    "Models": selected_models,
+    "Keywords/Professions": selected_keywords,
+    "Prompts": selected_prompts,
+    "Time Aggregation": time_agg,
+}
 
 # Resample data based on aggregation
 if time_agg == "Day":
@@ -191,7 +202,7 @@ if analysis_type == "Overall Trends":
         hovermode="x unified",
         height=500
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
     
     # Summary statistics
     st.markdown("### 📈 Trend Summary")
@@ -273,7 +284,10 @@ elif analysis_type == "By Keyword":
                 yaxis_title="Percentage",
                 height=400
             )
-            st.plotly_chart(fig, use_container_width=True)
+            show_plotly(
+                fig, {**plot_options, "Select Keywords to Track": selected_keywords},
+                include_plot_options,
+            )
     else:
         st.info("Please select at least one keyword to analyze.")
 
@@ -312,7 +326,10 @@ elif analysis_type == "By Model":
             yaxis_title="Gendered Pronoun Rate (%)",
             height=500
         )
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(
+            fig, {**plot_options, "Select Models to Track": selected_models},
+            include_plot_options,
+        )
         
         # Gender balance over time
         st.markdown("### Gender Balance Evolution")
@@ -340,7 +357,10 @@ elif analysis_type == "By Model":
             yaxis_title="Imbalance Score (%)",
             height=400
         )
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(
+            fig, {**plot_options, "Select Models to Track": selected_models},
+            include_plot_options,
+        )
     else:
         st.info("Please select at least one model to analyze.")
 
@@ -413,7 +433,12 @@ else:
             yaxis_title=ylabel,
             height=500
         )
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(
+            fig,
+            {**plot_options, "Primary Variable": comparison_var,
+             f"Select {comparison_var.title()}s": selected_values, "Metric": metric_type},
+            include_plot_options,
+        )
     else:
         st.info(f"Please select at least one {comparison_var} to analyze.")
 

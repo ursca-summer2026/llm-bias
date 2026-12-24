@@ -17,6 +17,7 @@ if str(dashboard_dir) not in sys.path:
 
 from components.charts import PRONOUN_COLORS
 from components.help import show_help_sidebar, show_metric_explanation
+from components.plot_options import plot_title_option, show_plotly
 
 st.set_page_config(page_title="ML Predictions", page_icon="🤖", layout="wide")
 
@@ -32,6 +33,7 @@ data = st.session_state.data.copy()
 
 # Sidebar
 show_help_sidebar()
+include_plot_options = plot_title_option()
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### ML Options")
@@ -73,6 +75,7 @@ selected_prompts = st.sidebar.multiselect(
     options=prompts,
     default=prompts
 )
+plot_options = {"Models": selected_models, "Keywords/Professions": selected_keywords, "Prompts": selected_prompts}
 
 filtered_data = data[
     (data["model"].isin(selected_models)) &
@@ -201,7 +204,7 @@ with st.spinner("Training Random Forest classifier..."):
             yaxis={'categoryorder': 'total ascending'},
             height=max(400, len(top_features) * 25)
         )
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(fig, plot_options, include_plot_options)
         
         # Top professions driving bias
         st.markdown("### 🏆 Professions Most Predictive of Bias")
@@ -238,7 +241,7 @@ with st.spinner("Training Random Forest classifier..."):
                 color=pronoun_dist.index,
                 color_discrete_map=PRONOUN_COLORS
             )
-            st.plotly_chart(fig, use_container_width=True)
+            show_plotly(fig, plot_options, include_plot_options)
         
         # Confusion Matrix
         st.markdown("## 🎯 Prediction Accuracy Matrix")
@@ -270,7 +273,7 @@ with st.spinner("Training Random Forest classifier..."):
             text_auto=True
         )
         fig.update_layout(height=500)
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(fig, plot_options, include_plot_options)
         
     except Exception as e:
         st.error(f"Could not train model: {e}")
@@ -361,7 +364,10 @@ with st.form("prediction_form"):
                 showlegend=False,
                 height=400
             )
-            st.plotly_chart(fig, use_container_width=True)
+            show_plotly(
+                fig, {**plot_options, "Profession/Keyword": new_keyword, "Prompt Template": selected_prompt},
+                include_plot_options,
+            )
             
             # Interpretation
             predicted_class = prediction.get("predicted_class")
@@ -454,7 +460,11 @@ if st.button("Analyze Batch"):
                     yaxis_title="Probability",
                     height=500
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                show_plotly(
+                    fig, {**plot_options, "Enter professions (one per line)": professions_text,
+                          "Prediction prompt": prompt},
+                    include_plot_options,
+                )
                 
                 # Download option
                 csv = batch_df.to_csv(index=False)
@@ -493,7 +503,7 @@ with col1:
         color_discrete_map=PRONOUN_COLORS
     )
     fig.update_layout(showlegend=False)
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 with col2:
     st.markdown("### Cross-Validation Scores")
@@ -517,7 +527,7 @@ with col2:
             annotation_text=f"Mean: {cv_df['Accuracy'].mean():.1%}"
         )
         fig.update_layout(yaxis_tickformat=".0%")
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(fig, plot_options, include_plot_options)
 
 # Footer
 st.markdown("---")

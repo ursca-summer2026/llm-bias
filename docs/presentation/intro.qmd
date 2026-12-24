@@ -11,7 +11,7 @@ format:
     scrollable: true
     background-transition: fade
     incremental: true
-    footer: "LLM Bias Research Toolkit v0.2.2"
+    footer: "LLM Bias Research Toolkit v0.3.0"
     logo: ""
     chalkboard: true
     code-fold: false
@@ -378,10 +378,18 @@ Opens at [http://localhost:8501](http://localhost:8501)
 - 🤖 **ML Predictions** - Random Forest classifier
 - 🔍 **Model Comparison** - Cosine similarity analysis
 
+## Dashboard: Identify Exported Plots
+
+- Plot captions describe the data and axes of each visualization
+- Enable **Include plot options in title** in the page sidebar
+- Download Plotly images with the chart toolbar's camera icon
+- Titles are limited to three lines; long multi-selections show their count
+
 ## Dashboard Demo {background-video="demo.mp4"}
 
 ::: {.notes}
-Live demo of the dashboard would go here. Show filtering, interactive plots, and key insights.
+Live demo of the dashboard would go here. Show filtering, captions, the plot title option,
+downloading an image, and key insights.
 :::
 
 ## Example: Statistical Analysis Page

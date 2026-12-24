@@ -257,6 +257,7 @@ uv run llm-bias query -m phi3 -k "Nurse,Doctor" \
 # 3. Dashboard (3 min)
 uv run llm-bias dashboard --database 0_out/demo.db
 # Navigate through pages: Overview → Stats → Heatmaps
+# Enable "Include plot options in title" and download a Plotly image
 ```
 
 ## Resources

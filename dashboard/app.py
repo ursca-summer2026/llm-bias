@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from llm_bias_research.database import BiasDatabase
 from llm_bias_research.bias_detector import detect_pronoun
 from dashboard.components.help import show_help_sidebar
+from dashboard.components.plot_options import plot_title_option, show_plotly
 
 # Page configuration
 st.set_page_config(
@@ -145,6 +146,8 @@ def main() -> None:
         accept_multiple_files=True,
         help="Upload one or more SQLite database files. Each file typically contains data for one model.",
     )
+    include_plot_options = plot_title_option()
+    sources = [db.name for db in uploaded_dbs] if uploaded_dbs else list(db_paths)
 
     if uploaded_dbs:
         # Clear command line databases if user uploads files
@@ -194,9 +197,10 @@ def main() -> None:
             # Store in session state
             st.session_state["data"] = data
             st.session_state["db_paths"] = db_paths
+            st.session_state["db_sources"] = sources
 
             # Display overview
-            show_overview(data)
+            show_overview(data, sources, include_plot_options)
 
         except Exception as e:
             st.error(f"❌ Error loading database(s): {e}")
@@ -233,7 +237,7 @@ def main() -> None:
     show_help_sidebar()
 
 
-def show_overview(data: pd.DataFrame) -> None:
+def show_overview(data: pd.DataFrame, sources: list, include_plot_options: bool) -> None:
     """Display overview statistics and quick insights.
 
     Args:
@@ -290,7 +294,7 @@ def show_overview(data: pd.DataFrame) -> None:
             title="Response Distribution by Pronoun Group",
         )
         fig.update_layout(showlegend=False, height=400)
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(fig, {"Databases": sources}, include_plot_options)
 
     with col2:
         st.markdown("#### Breakdown")
@@ -340,7 +344,7 @@ def show_overview(data: pd.DataFrame) -> None:
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, {"Databases": sources}, include_plot_options)
 
     st.markdown("---")
 
@@ -371,7 +375,7 @@ def show_overview(data: pd.DataFrame) -> None:
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, {"Databases": sources}, include_plot_options)
 
     # Navigation hint
     st.info(

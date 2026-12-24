@@ -17,6 +17,7 @@ if str(dashboard_dir) not in sys.path:
 
 from components.charts import create_scatter_matrix, PRONOUN_COLORS
 from components.help import show_help_sidebar, show_metric_explanation
+from components.plot_options import plot_title_option, show_plotly
 
 st.set_page_config(page_title="Sentiment Analysis", page_icon="🎭", layout="wide")
 
@@ -32,6 +33,7 @@ data = st.session_state.data.copy()
 
 # Sidebar
 show_help_sidebar()
+include_plot_options = plot_title_option()
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### Analysis Options")
@@ -113,6 +115,7 @@ selected_prompts = st.sidebar.multiselect(
     options=prompts,
     default=prompts
 )
+plot_options = {"Models": selected_models, "Professions": selected_keywords, "Prompts": selected_prompts}
 
 filtered_data = data[
     (data["model"].isin(selected_models)) &
@@ -167,7 +170,7 @@ with col1:
         yaxis_title="Count",
         height=400
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 with col2:
     # Box plot
@@ -185,7 +188,7 @@ with col2:
         height=400,
         showlegend=False
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 # Sentiment-Gender Correlation
 st.markdown("## 🔗 Sentiment-Gender Correlation Analysis")
@@ -237,7 +240,7 @@ fig.update_layout(
     yaxis_title="Polarity (-1=Negative, +1=Positive)",
     height=500
 )
-st.plotly_chart(fig, use_container_width=True)
+show_plotly(fig, plot_options, include_plot_options)
 
 # By Profession
 st.markdown("## 👔 Sentiment by Profession")
@@ -266,7 +269,7 @@ with col1:
         yaxis_title="Profession",
         height=max(400, len(keyword_sentiment) * 25)
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 with col2:
     # Pronoun group sentiment by keyword (top 10 keywords)
@@ -291,7 +294,7 @@ with col2:
         yaxis_title="Avg Sentiment",
         height=400
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 # By Model
 st.markdown("## 🤖 Sentiment by Model")
@@ -313,7 +316,7 @@ with col1:
         color_continuous_scale="RdYlGn"
     )
     fig.update_layout(height=400)
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 with col2:
     fig = px.bar(
@@ -325,7 +328,7 @@ with col2:
         color_continuous_scale="Blues"
     )
     fig.update_layout(height=400)
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 # Statistical Test
 st.markdown("## 📊 Statistical Significance Test")

@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from llm_bias_research.analyzer import BiasAnalyzer
 from dashboard.components.help import show_metric_explanation
 from dashboard.components.charts import create_grouped_bar
+from dashboard.components.plot_options import plot_title_option, show_plotly
 
 st.set_page_config(page_title="Statistical Analysis", page_icon="🔬", layout="wide")
 
@@ -38,6 +39,7 @@ if "data" not in st.session_state:
     st.stop()
 
 data = st.session_state["data"]
+include_plot_options = plot_title_option()
 
 # Add optional filters
 st.sidebar.markdown("### Data Filters")
@@ -69,6 +71,11 @@ selected_prompts = st.sidebar.multiselect(
     default=prompts,
     help="Filter by specific prompts"
 )
+plot_options = {
+    "Models": selected_models,
+    "Keywords/Professions": selected_keywords,
+    "Prompts": selected_prompts,
+}
 
 # Apply filters
 data = data[
@@ -349,7 +356,12 @@ if st.button("Calculate Confidence Interval", type="primary"):
         showlegend=True,
     )
 
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(
+        fig,
+        {**plot_options, "Group by": ci_var, "Select value": ci_val,
+         "Confidence level": ci_level, "Pronoun group": pronoun_for_ci},
+        include_plot_options,
+    )
 
 st.markdown("---")
 

@@ -16,6 +16,7 @@ if str(dashboard_dir) not in sys.path:
 
 from components.charts import create_stacked_bar, create_pie_chart, PRONOUN_COLORS
 from components.help import show_help_sidebar
+from components.plot_options import plot_title_option, show_plotly
 
 st.set_page_config(page_title="Overview", page_icon="📊", layout="wide")
 
@@ -52,6 +53,7 @@ data = st.session_state.data
 
 # Sidebar
 show_help_sidebar()
+include_plot_options = plot_title_option()
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### Filters")
@@ -82,6 +84,11 @@ selected_prompts = st.sidebar.multiselect(
     default=prompts,
     help="Filter by specific prompts"
 )
+plot_options = {
+    "Models": selected_models,
+    "Keywords/Professions": selected_keywords,
+    "Prompts": selected_prompts,
+}
 
 # Apply filters
 filtered_data = data[
@@ -130,9 +137,10 @@ with col1:
         data=filtered_data,
         x_col="pronoun_group",
         title="Response Distribution by Pronoun Group",
+        x_title="Pronoun Group",
         as_percentage=True
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 with col2:
     # Pie chart
@@ -142,7 +150,7 @@ with col2:
         names_col="pronoun_group",
         title="Pronoun Proportions"
     )
-    st.plotly_chart(fig_pie, use_container_width=True)
+    show_plotly(fig_pie, plot_options, include_plot_options)
 
 # Gender Balance Analysis
 st.markdown("## ⚖️ Gender Balance Analysis")
@@ -175,7 +183,7 @@ with col1:
         yaxis_title="Percentage",
         height=400
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 with col2:
     st.markdown("### By Profession")
@@ -203,7 +211,7 @@ with col2:
         yaxis_title="Percentage",
         height=400
     )
-    st.plotly_chart(fig, use_container_width=True)
+    show_plotly(fig, plot_options, include_plot_options)
 
 # Key Insights
 st.markdown("## 💡 Key Insights")

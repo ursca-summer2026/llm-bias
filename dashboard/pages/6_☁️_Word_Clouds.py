@@ -18,6 +18,7 @@ if str(dashboard_dir) not in sys.path:
 
 from components.charts import PRONOUN_COLORS
 from components.help import show_help_sidebar
+from components.plot_options import plot_title_option, show_matplotlib, show_plotly
 
 st.set_page_config(page_title="Word Clouds", page_icon="☁️", layout="wide")
 
@@ -33,6 +34,7 @@ data = st.session_state.data
 
 # Sidebar
 show_help_sidebar()
+include_plot_options = plot_title_option()
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### Display Options")
@@ -110,6 +112,15 @@ custom_stopwords = st.sidebar.text_area(
     value="the\na\nan\nand\nor\nbut\nin\non\nat\nto\nfor\nof\nis\nare\nwas\nwere\nthat\nthis\nthese\nthose",
     height=100
 )
+plot_options = {
+    "Models": selected_models,
+    "Professions": selected_keywords,
+    "Prompts": selected_prompts,
+    "Max Words": max_words,
+    "Min Word Length": min_word_length,
+    "Remove English stopwords": remove_stopwords,
+    "Additional words to exclude (one per line)": custom_stopwords,
+}
 
 # Parse custom stopwords
 custom_stop_list = [w.strip().lower() for w in custom_stopwords.split("\n") if w.strip()]
@@ -224,7 +235,7 @@ for pronoun in pronoun_groups:
         )
         
         if fig:
-            st.pyplot(fig)
+            show_matplotlib(fig, {**plot_options, "Pronoun group": pronoun}, include_plot_options)
             plt.close()
     
     with col2:
@@ -309,7 +320,10 @@ if group1 != group2:
             }
         )
         fig.update_layout(height=400)
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(
+            fig, {**plot_options, "Compare Group 1": group1, "Compare Group 2": group2},
+            include_plot_options,
+        )
 
 # By Profession
 st.markdown("## 👔 Word Clouds by Profession")
@@ -334,7 +348,9 @@ with col1:
     )
     
     if fig:
-        st.pyplot(fig)
+        show_matplotlib(
+            fig, {**plot_options, "Select Profession": selected_profession}, include_plot_options
+        )
         plt.close()
 
 with col2:

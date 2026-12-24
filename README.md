@@ -5,7 +5,7 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Version](https://img.shields.io/badge/version-0.2.2-brightgreen.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.3.0-brightgreen.svg)](pyproject.toml)
 
 A comprehensive research toolkit for measuring and analyzing gender bias in Large Language Models (LLMs). This project systematically tests how AI models implicitly assume the gender of people in different professions through automated prompt testing, statistical analysis, and interactive visualizations.
 

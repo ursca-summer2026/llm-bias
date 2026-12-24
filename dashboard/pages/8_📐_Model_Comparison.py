@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 from llm_bias_research.ml_analyzer import MLBiasAnalyzer
 from dashboard.components.help import show_metric_explanation
 from dashboard.components.charts import create_scatter_matrix, create_grouped_bar
+from dashboard.components.plot_options import plot_title_option, show_plotly
 
 st.set_page_config(page_title="Model Comparison", page_icon="📐", layout="wide")
 
@@ -40,6 +41,7 @@ if "data" not in st.session_state:
     st.stop()
 
 data = st.session_state["data"]
+include_plot_options = plot_title_option()
 
 # Check if we have multiple models
 if data["model"].nunique() < 2:
@@ -116,7 +118,11 @@ if st.button("Compute Similarity Matrix", type="primary"):
             similarity_matrix,
             title="Model Similarity Matrix (Cosine Similarity)"
         )
-        st.plotly_chart(fig, use_container_width=True)
+        show_plotly(
+            fig, {"Filter by keyword (optional)": keyword_filter,
+                  "Filter by prompt (optional)": prompt_filter},
+            include_plot_options,
+        )
 
         st.subheader("Similarity Table")
         st.dataframe(
@@ -315,7 +321,12 @@ if st.button("Compare Models", type="primary"):
                 height=400,
             )
 
-            st.plotly_chart(fig, use_container_width=True)
+            show_plotly(
+                fig, {"Select Model 1": model1, "Select Model 2": model2,
+                      "Keyword to compare (optional)": compare_keyword,
+                      "Prompt to compare (optional)": compare_prompt},
+                include_plot_options,
+            )
 
             # Bias scores - with safety checks for missing pronoun groups
             he_him_model1 = pronoun_comp.loc["he/him", model1] if "he/him" in pronoun_comp.index else 0
@@ -409,7 +420,7 @@ fig = px.bar(
 )
 
 fig.update_layout(height=400)
-st.plotly_chart(fig, use_container_width=True)
+show_plotly(fig, {"Filters": "None (all loaded data)"}, include_plot_options)
 
 st.info(
     """

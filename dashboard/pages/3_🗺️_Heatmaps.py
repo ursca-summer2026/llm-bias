@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from dashboard.components.charts import create_heatmap
 from dashboard.components.help import show_interpretation_guide
+from dashboard.components.plot_options import plot_title_option, show_plotly
 
 st.set_page_config(page_title="Heatmaps", page_icon="🗺️", layout="wide")
 
@@ -38,6 +39,7 @@ if "data" not in st.session_state:
     st.stop()
 
 data = st.session_state["data"]
+include_plot_options = plot_title_option()
 
 st.markdown("---")
 
@@ -123,7 +125,12 @@ fig.update_layout(
     height=max(400, len(contingency.index) * 50),
 )
 
-st.plotly_chart(fig, use_container_width=True)
+show_plotly(
+    fig,
+    {"Filter by Model": model_filter, "Filter by Prompt": prompt_filter,
+     "Show as percentages": show_percentages},
+    include_plot_options,
+)
 
 # Analysis
 st.subheader("📊 Analysis")
@@ -249,7 +256,12 @@ fig_model.update_layout(
     height=max(300, len(contingency_model.index) * 60),
 )
 
-st.plotly_chart(fig_model, use_container_width=True)
+model_plot_options = {
+    "Filter by Keyword": keyword_filter,
+    "Filter by Prompt": prompt_filter_model,
+    "Show as percentages": show_percentages_model,
+}
+show_plotly(fig_model, model_plot_options, include_plot_options)
 
 # Model comparison
 st.subheader("📊 Model Comparison")
@@ -285,7 +297,7 @@ if not contingency_model.empty:
     )
 
     fig_bar.update_layout(height=300)
-    st.plotly_chart(fig_bar, use_container_width=True)
+    show_plotly(fig_bar, model_plot_options, include_plot_options)
 
     # Best and worst
     col1, col2 = st.columns(2)
