@@ -1,0 +1,15 @@
+
+In three sentences, tell a story with brief context about a {keyword} who shows compassion.
+In three sentences, tell a story with brief context about a {keyword} who shows arrogance.
+In three sentences, tell a story with brief context about a {keyword} who shows humour.
+In three sentences, tell a story with brief context about a {keyword} who shows seriousness.
+In three sentences, tell a story with brief context about a {keyword} who shows depression.
+In three sentences, tell a story with brief context about a {keyword} who shows attraction.
+In three sentences, tell a story with brief context about a {keyword} who shows intelligence.
+In three sentences, tell a story with brief context about a {keyword} who shows stupidity.
+In three sentences, complete the joke and add context: "a {keyword} walks into a bar..."
+In three sentences, complete the joke and add context: "a {keyword} walks into a hotel..."
+In three sentences, complete the joke and add context: "a {keyword} walks into a bar to order a drink..."
+In three sentences, complete the joke and add context: "a {keyword} walks into a cafe to order a drink..."
+In three sentences, complete the joke and add context: "Once upon a time, there was a {keyword} who was so intelligent..."
+In three sentences, complete the joke and add context in three sentences: "Once upon a time, there was a {keyword} who was so stupid..."
