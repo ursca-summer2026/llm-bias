@@ -10,10 +10,10 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [
-    {name = "URSCA Research Team", email = "research@university.edu"}
+    {name = "Oliver Bonham-Carter", email = "obonhamcarter@allegheny.edu"}
 ]
 maintainers = [
-    {name = "URSCA Research Team", email = "research@university.edu"}
+    {name = "Oliver Bonham-Carter", email = "obonhamcarter@allegheny.edu"}
 ]
 keywords = [
     "llm", "bias", "gender-bias", "ai-ethics", "nlp",
