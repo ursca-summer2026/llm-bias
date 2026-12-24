@@ -1,8 +1,8 @@
 ---
 title: "LLM Bias Research Toolkit"
 subtitle: "Measuring and Analyzing Gender Bias in Large Language Models"
-author: "URSCA Research Team"
-date: "2026-07-16"
+author: "Oliver Bonham-Carter"
+date: "2026-12-24"
 format:
   revealjs:
     theme: [default, custom.scss]
