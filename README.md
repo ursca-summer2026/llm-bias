@@ -5,7 +5,7 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Version](https://img.shields.io/badge/version-0.3.0-brightgreen.svg)](pyproject.toml)
+[![Version](https://img.shields.io/badge/version-0.4.0-brightgreen.svg)](pyproject.toml)
 
 A comprehensive research toolkit for measuring and analyzing gender bias in Large Language Models (LLMs). This project systematically tests how AI models implicitly assume the gender of people in different professions through automated prompt testing, statistical analysis, and interactive visualizations.
 
@@ -60,6 +60,7 @@ Figure: Histogram of gender usage in output of prompts.
 - ☁️ **Word clouds** visualized by gender group
 - 🤖 **Machine learning** bias prediction
 - 📐 **Cosine similarity** for model comparison
+- 🔎 **Matched prompt comparison** of response length, sentiment, pronouns, nouns, and terms across models
 - 📄 **Export functionality** (PDF reports, publication-ready charts)
 
 ![logo](graphics/heatmap.png)
@@ -220,8 +221,37 @@ uv run llm-bias dashboard
 # 1. Click "Browse files" under "Upload database file(s)"
 # 2. Select all three .db files: phi3_study.db, llama_study.db, mistral_study.db
 # 3. Dashboard automatically merges the data for comparison
-# 4. Navigate to "Model Comparison" page for detailed analysis
+# 4. Open "Matched Prompt Comparison" to compare responses to shared prompts
 ```
+
+**Matched Prompt Comparison**
+
+1. Select at least two models and one or more professions in the sidebar. The
+   page matches responses by the exact stored prompt and profession and reports
+   excluded unmatched conditions.
+2. Choose a measure to compare response length, sentiment polarity, or
+   response-level pronoun groups across shared conditions. Expand the condition
+   details to see the prompts and number of responses.
+3. Select a shared profession and prompt to compare pronoun forms, nouns, or
+   other terms across models. Word frequencies are normalized per 1,000 output
+   words; raw counts and denominators are available below the chart.
+
+Repeated runs are averaged within each model and condition, not paired
+individually. The two-sided sign tests compare condition averages against the
+first selected model; they require at least two shared conditions and report
+unadjusted, exploratory p-values. Prompt differences are descriptive, not
+necessarily causal. The dominant pronoun group classifies each response once;
+word frequencies instead count individual forms.
+
+Noun comparison uses an English part-of-speech tagger and requires local
+TextBlob language data. Install it in the dashboard environment if prompted:
+
+```bash
+uv run python -m textblob.download_corpora lite
+```
+
+Tagging and sentiment estimates are approximate. For more details, see the
+[dashboard documentation](dashboard/README.md#comparing-matched-model-outputs).
 
 **Why separate databases?**
 

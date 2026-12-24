@@ -75,6 +75,8 @@ def load_database(db_path: str) -> pd.DataFrame:
     # Add pronoun group classification
     data["pronoun_group"] = data["output"].apply(detect_pronoun)
 
+    # Preserve the database value for exact prompt-profession comparisons.
+    data["stored_keyword"] = data["keyword"]
     # Standardize keyword capitalization
     data["keyword"] = data["keyword"].str.strip().str.title()
 

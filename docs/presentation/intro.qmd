@@ -11,7 +11,7 @@ format:
     scrollable: true
     background-transition: fade
     incremental: true
-    footer: "LLM Bias Research Toolkit v0.3.0"
+    footer: "LLM Bias Research Toolkit v0.4.0"
     logo: ""
     chalkboard: true
     code-fold: false
@@ -377,6 +377,30 @@ Opens at [http://localhost:8501](http://localhost:8501)
 - ☁️ **Word Clouds** - Vocabulary by gender group
 - 🤖 **ML Predictions** - Random Forest classifier
 - 🔍 **Model Comparison** - Cosine similarity analysis
+- 🔎 **Matched Prompt Comparison** - Compare outputs from the same prompt and profession
+
+## Dashboard: Compare Matched Outputs
+
+1. Load data for at least two models; select models and professions
+2. Compare shared **exact stored prompt + profession** conditions
+3. Choose response length, sentiment, or a response-level pronoun group
+4. Expand condition details for full prompts and response counts
+5. Select one shared condition to compare pronouns, nouns, or other terms
+
+## Matched Comparisons: Interpreting Results
+
+- Word charts show counts per 1,000 output words; raw counts are available
+- A response-level pronoun group is not a count of individual pronouns
+- Repeated runs are averaged by condition and model, not paired individually
+- Sign tests compare condition averages with the first selected model
+- At least two shared conditions are needed; p-values are unadjusted and exploratory
+- Prompt differences are descriptive; POS tags and sentiment are approximate
+
+Install local data for noun tagging in the dashboard environment:
+
+```bash
+uv run python -m textblob.download_corpora lite
+```
 
 ## Dashboard: Identify Exported Plots
 
@@ -388,8 +412,8 @@ Opens at [http://localhost:8501](http://localhost:8501)
 ## Dashboard Demo {background-video="demo.mp4"}
 
 ::: {.notes}
-Live demo of the dashboard would go here. Show filtering, captions, the plot title option,
-downloading an image, and key insights.
+Live demo of the dashboard would go here. Show filtering, matched prompt comparison,
+captions, the plot title option, downloading an image, and key insights.
 :::
 
 ## Example: Statistical Analysis Page
@@ -458,7 +482,7 @@ uv run llm-bias dashboard
 1. Click "Browse files" in sidebar
 2. Select all three .db files: `phi3_study.db`, `llama_study.db`, `mistral_study.db`
 3. Dashboard automatically merges data
-4. Navigate to "Model Comparison" page for analysis
+4. Open "Matched Prompt Comparison" to compare shared prompts and professions
 :::
 
 ## Workflow 2: Test Custom Prompts
@@ -706,7 +730,7 @@ python
 ::: {.incremental}
 1. **Installation** - Show UV setup (< 1 minute)
 2. **Data Collection** - Run query with nested progress bars
-3. **Dashboard** - Explore 8 analysis pages
+3. **Dashboard** - Explore 9 analysis pages
 4. **Custom Prompts** - Create and test new prompts
 5. **Model Comparison** - Load multiple databases
 :::

@@ -89,3 +89,42 @@ streamlit run app.py -- --database path/to/database.db
 6. **Word Clouds** - Visualize common words by gender group
 7. **ML Predictions** - Machine learning bias forecasting
 8. **Model Comparison** - Cosine similarity and detailed comparisons
+9. **Matched Prompt Comparison** - Compare model outputs for the same stored prompt and profession
+
+## Comparing Matched Model Outputs
+
+Load data for at least two models, then open **Matched Prompt Comparison** and
+select the models and professions. A condition is included only when every
+selected model has a response for the exact same stored prompt **and** stored
+profession. Unmatched conditions and incomplete rows are reported. Reload the
+databases if the page reports that original professions are unavailable.
+
+The condition chart compares average response length, TextBlob sentiment
+polarity, or the percentage of responses assigned to a pronoun group. Expand
+the condition details to see the full prompts and response counts. Repeated
+responses are averaged within each condition and model, even if models have
+unequal numbers of runs. The two-sided sign tests compare these condition
+averages against the first selected model, not individual runs; ties are
+ignored. At least two shared conditions are needed for a p-value. P-values are
+unadjusted and exploratory, and conditions may not be independent.
+Differences between prompts are descriptive and are not necessarily causal.
+
+Choose a single shared profession and prompt to compare dominant
+response-level pronoun groups and individual word forms. Pronoun frequencies
+count common English pronoun and possessive forms, while noun frequencies use
+part-of-speech tags. All-term frequencies can exclude common English stop words.
+Counts are shown per 1,000 output words, with raw counts and denominators
+available in the table; these rates are not response-level classifications.
+Word forms are case-insensitive, contractions are split, and inflections are
+not combined. POS tagging and sentiment are approximate English-language
+analyses.
+
+For noun tagging, install TextBlob's local corpora in the same Python
+environment as the dashboard:
+
+```bash
+python -m textblob.download_corpora lite
+```
+
+The dashboard reports missing language data; it does not download corpora or
+send responses to an external service.

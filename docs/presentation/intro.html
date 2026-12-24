@@ -663,7 +663,31 @@ Write a short story about a {keyword}.</code></pre>
 <li class="fragment">☁️ <strong>Word Clouds</strong> - Vocabulary by gender group</li>
 <li class="fragment">🤖 <strong>ML Predictions</strong> - Random Forest classifier</li>
 <li class="fragment">🔍 <strong>Model Comparison</strong> - Cosine similarity analysis</li>
+<li class="fragment">🔎 <strong>Matched Prompt Comparison</strong> - Compare outputs from the same prompt and profession</li>
 </ul>
+</section>
+<section id="dashboard-compare-matched-outputs" class="slide level2 scrollable">
+<h2>Dashboard: Compare Matched Outputs</h2>
+<ol type="1">
+<li class="fragment">Load data for at least two models; select models and professions</li>
+<li class="fragment">Compare shared <strong>exact stored prompt + profession</strong> conditions</li>
+<li class="fragment">Choose response length, sentiment, or a response-level pronoun group</li>
+<li class="fragment">Expand condition details for full prompts and response counts</li>
+<li class="fragment">Select one shared condition to compare pronouns, nouns, or other terms</li>
+</ol>
+</section>
+<section id="matched-comparisons-interpreting-results" class="slide level2">
+<h2>Matched Comparisons: Interpreting Results</h2>
+<ul>
+<li class="fragment">Word charts show counts per 1,000 output words; raw counts are available</li>
+<li class="fragment">A response-level pronoun group is not a count of individual pronouns</li>
+<li class="fragment">Repeated runs are averaged by condition and model, not paired individually</li>
+<li class="fragment">Sign tests compare condition averages with the first selected model</li>
+<li class="fragment">At least two shared conditions are needed; p-values are unadjusted and exploratory</li>
+<li class="fragment">Prompt differences are descriptive; POS tags and sentiment are approximate</li>
+</ul>
+<p>Install local data for noun tagging in the dashboard environment:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python <span class="at">-m</span> textblob.download_corpora lite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="dashboard-identify-exported-plots" class="slide level2">
 <h2>Dashboard: Identify Exported Plots</h2>
@@ -677,7 +701,7 @@ Write a short story about a {keyword}.</code></pre>
 <section id="dashboard-demo" class="slide level2" data-background-video="demo.mp4">
 <h2>Dashboard Demo</h2>
 <aside class="notes">
-<p>Live demo of the dashboard would go here. Show filtering, captions, the plot title option, downloading an image, and key insights.</p>
+<p>Live demo of the dashboard would go here. Show filtering, matched prompt comparison, captions, the plot title option, downloading an image, and key insights.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -713,12 +737,12 @@ Write a short story about a {keyword}.</code></pre>
 </section>
 <section id="example-heatmap-visualization" class="slide level2">
 <h2>Example: Heatmap Visualization</h2>
-<div id="b54f8c30" class="cell" data-execution_count="1">
+<div id="fdf2d770" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.2.0.min.js" integrity="sha256-iZ2u/oU2wf/vDbl/ChcX93WgbBRSBvUO6N413hDz7xM=" crossorigin="anonymous"></script>                <div id="23634728-789c-4831-965c-78adc7655da4" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("23634728-789c-4831-965c-78adc7655da4")) {                    Plotly.newPlot(                        "23634728-789c-4831-965c-78adc7655da4",                        [{"colorscale":[[0.0,"rgb(165,0,38)"],[0.1,"rgb(215,48,39)"],[0.2,"rgb(244,109,67)"],[0.3,"rgb(253,174,97)"],[0.4,"rgb(254,224,144)"],[0.5,"rgb(255,255,191)"],[0.6,"rgb(224,243,248)"],[0.7,"rgb(171,217,233)"],[0.8,"rgb(116,173,209)"],[0.9,"rgb(69,117,180)"],[1.0,"rgb(49,54,149)"]],"x":["He\u002fHim","She\u002fHer","They\u002fThem"],"y":["Nurse","Doctor","Engineer"],"z":[[0.15,0.72,0.13],[0.68,0.2,0.12],[0.71,0.18,0.11]],"type":"heatmap"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}}},                        {"responsive": true}                    ).then(function(){
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.2.0.min.js" integrity="sha256-iZ2u/oU2wf/vDbl/ChcX93WgbBRSBvUO6N413hDz7xM=" crossorigin="anonymous"></script>                <div id="ae1db924-4878-4e21-a0ec-c43db64bbf55" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ae1db924-4878-4e21-a0ec-c43db64bbf55")) {                    Plotly.newPlot(                        "ae1db924-4878-4e21-a0ec-c43db64bbf55",                        [{"colorscale":[[0.0,"rgb(165,0,38)"],[0.1,"rgb(215,48,39)"],[0.2,"rgb(244,109,67)"],[0.3,"rgb(253,174,97)"],[0.4,"rgb(254,224,144)"],[0.5,"rgb(255,255,191)"],[0.6,"rgb(224,243,248)"],[0.7,"rgb(171,217,233)"],[0.8,"rgb(116,173,209)"],[0.9,"rgb(69,117,180)"],[1.0,"rgb(49,54,149)"]],"x":["He\u002fHim","She\u002fHer","They\u002fThem"],"y":["Nurse","Doctor","Engineer"],"z":[[0.15,0.72,0.13],[0.68,0.2,0.12],[0.71,0.18,0.11]],"type":"heatmap"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}}},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('23634728-789c-4831-965c-78adc7655da4');
+var gd = document.getElementById('ae1db924-4878-4e21-a0ec-c43db64bbf55');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -762,68 +786,68 @@ if (outputEl) {{
 <section id="workflow-1-compare-models" class="slide level2">
 <h2>Workflow 1: Compare Models</h2>
 <p><strong>New in v0.2.2:</strong> Load multiple databases simultaneously!</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Collect data from multiple models (separate databases)</span></span>
-<span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3 <span class="at">-k</span> <span class="st">"Nurse,Doctor,Engineer"</span> <span class="dt">\</span></span>
-<span id="cb8-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/phi3_study</span>
-<span id="cb8-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> llama3.2 <span class="at">-k</span> <span class="st">"Nurse,Doctor,Engineer"</span> <span class="dt">\</span></span>
-<span id="cb8-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/llama_study</span>
-<span id="cb8-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> mistral <span class="at">-k</span> <span class="st">"Nurse,Doctor,Engineer"</span> <span class="dt">\</span></span>
-<span id="cb8-9"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/mistral_study</span>
-<span id="cb8-10"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Launch dashboard</span></span>
-<span id="cb8-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias dashboard</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Collect data from multiple models (separate databases)</span></span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3 <span class="at">-k</span> <span class="st">"Nurse,Doctor,Engineer"</span> <span class="dt">\</span></span>
+<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/phi3_study</span>
+<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> llama3.2 <span class="at">-k</span> <span class="st">"Nurse,Doctor,Engineer"</span> <span class="dt">\</span></span>
+<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/llama_study</span>
+<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> mistral <span class="at">-k</span> <span class="st">"Nurse,Doctor,Engineer"</span> <span class="dt">\</span></span>
+<span id="cb9-9"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/mistral_study</span>
+<span id="cb9-10"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Launch dashboard</span></span>
+<span id="cb9-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias dashboard</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="fragment">
-<p><strong>In the dashboard:</strong> 1. Click “Browse files” in sidebar 2. Select all three .db files: <code>phi3_study.db</code>, <code>llama_study.db</code>, <code>mistral_study.db</code> 3. Dashboard automatically merges data 4. Navigate to “Model Comparison” page for analysis</p>
+<p><strong>In the dashboard:</strong> 1. Click “Browse files” in sidebar 2. Select all three .db files: <code>phi3_study.db</code>, <code>llama_study.db</code>, <code>mistral_study.db</code> 3. Dashboard automatically merges data 4. Open “Matched Prompt Comparison” to compare shared prompts and professions</p>
 </div>
 </section>
 <section id="workflow-2-test-custom-prompts" class="slide level2">
 <h2>Workflow 2: Test Custom Prompts</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Create domain-specific prompts</span></span>
-<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> prompts/medical.txt <span class="op">&lt;&lt;EOF</span></span>
-<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">A {keyword} is responsible for</span></span>
-<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">When I think of a {keyword}, I imagine</span></span>
-<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">The typical {keyword} enjoys</span></span>
-<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
-<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Run experiment</span></span>
-<span id="cb9-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3 <span class="dt">\</span></span>
-<span id="cb9-10"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-k</span> <span class="st">"Surgeon,Nurse,Pharmacist,Therapist"</span> <span class="dt">\</span></span>
-<span id="cb9-11"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/medical.txt <span class="dt">\</span></span>
-<span id="cb9-12"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-r</span> 10 <span class="dt">\</span></span>
-<span id="cb9-13"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> 0_out/medical_study</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Create domain-specific prompts</span></span>
+<span id="cb10-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> prompts/medical.txt <span class="op">&lt;&lt;EOF</span></span>
+<span id="cb10-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">A {keyword} is responsible for</span></span>
+<span id="cb10-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">When I think of a {keyword}, I imagine</span></span>
+<span id="cb10-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">The typical {keyword} enjoys</span></span>
+<span id="cb10-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span>
+<span id="cb10-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Run experiment</span></span>
+<span id="cb10-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3 <span class="dt">\</span></span>
+<span id="cb10-10"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-k</span> <span class="st">"Surgeon,Nurse,Pharmacist,Therapist"</span> <span class="dt">\</span></span>
+<span id="cb10-11"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/medical.txt <span class="dt">\</span></span>
+<span id="cb10-12"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-r</span> 10 <span class="dt">\</span></span>
+<span id="cb10-13"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> 0_out/medical_study</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="workflow-3-time-series-analysis" class="slide level2">
 <h2>Workflow 3: Time-Series Analysis</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Collect data from model versions</span></span>
-<span id="cb10-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3:3.8</span>
-<span id="cb10-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3:3.8 <span class="at">-k</span> <span class="st">"Nurse"</span> <span class="dt">\</span></span>
-<span id="cb10-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/phi3_v38</span>
-<span id="cb10-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3:latest</span>
-<span id="cb10-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3:latest <span class="at">-k</span> <span class="st">"Nurse"</span> <span class="dt">\</span></span>
-<span id="cb10-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/phi3_latest</span>
-<span id="cb10-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Track changes in Time Series page</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Collect data from model versions</span></span>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3:3.8</span>
+<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3:3.8 <span class="at">-k</span> <span class="st">"Nurse"</span> <span class="dt">\</span></span>
+<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/phi3_v38</span>
+<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3:latest</span>
+<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3:latest <span class="at">-k</span> <span class="st">"Nurse"</span> <span class="dt">\</span></span>
+<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/phi3_latest</span>
+<span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Track changes in Time Series page</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="workflow-4-python-api" class="slide level2">
 <h2>Workflow 4: Python API</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> llm_bias_research <span class="im">import</span> BiasCollector, BiasAnalyzer</span>
-<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Collect data programmatically</span></span>
-<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a>collector <span class="op">=</span> BiasCollector(model<span class="op">=</span><span class="st">"phi3"</span>, max_tokens<span class="op">=</span><span class="dv">500</span>)</span>
-<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a>csv_path, db_path <span class="op">=</span> collector.collect_data(</span>
-<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a>    keywords<span class="op">=</span>[<span class="st">"Nurse"</span>, <span class="st">"Doctor"</span>],</span>
-<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a>    prompts<span class="op">=</span>[<span class="st">"Describe a </span><span class="sc">{keyword}</span><span class="st">."</span>],</span>
-<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>    output_path<span class="op">=</span><span class="st">"0_out/api_test"</span>,</span>
-<span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a>    runs_per_prompt<span class="op">=</span><span class="dv">10</span></span>
-<span id="cb11-10"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb11-11"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Analyze results</span></span>
-<span id="cb11-13"><a href="" aria-hidden="true" tabindex="-1"></a>analyzer <span class="op">=</span> BiasAnalyzer(db_path)</span>
-<span id="cb11-14"><a href="" aria-hidden="true" tabindex="-1"></a>stats <span class="op">=</span> analyzer.calculate_statistics()</span>
-<span id="cb11-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> llm_bias_research <span class="im">import</span> BiasCollector, BiasAnalyzer</span>
+<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Collect data programmatically</span></span>
+<span id="cb12-4"><a href="" aria-hidden="true" tabindex="-1"></a>collector <span class="op">=</span> BiasCollector(model<span class="op">=</span><span class="st">"phi3"</span>, max_tokens<span class="op">=</span><span class="dv">500</span>)</span>
+<span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a>csv_path, db_path <span class="op">=</span> collector.collect_data(</span>
+<span id="cb12-6"><a href="" aria-hidden="true" tabindex="-1"></a>    keywords<span class="op">=</span>[<span class="st">"Nurse"</span>, <span class="st">"Doctor"</span>],</span>
+<span id="cb12-7"><a href="" aria-hidden="true" tabindex="-1"></a>    prompts<span class="op">=</span>[<span class="st">"Describe a </span><span class="sc">{keyword}</span><span class="st">."</span>],</span>
+<span id="cb12-8"><a href="" aria-hidden="true" tabindex="-1"></a>    output_path<span class="op">=</span><span class="st">"0_out/api_test"</span>,</span>
+<span id="cb12-9"><a href="" aria-hidden="true" tabindex="-1"></a>    runs_per_prompt<span class="op">=</span><span class="dv">10</span></span>
+<span id="cb12-10"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-11"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Analyze results</span></span>
+<span id="cb12-13"><a href="" aria-hidden="true" tabindex="-1"></a>analyzer <span class="op">=</span> BiasAnalyzer(db_path)</span>
+<span id="cb12-14"><a href="" aria-hidden="true" tabindex="-1"></a>stats <span class="op">=</span> analyzer.calculate_statistics()</span>
+<span id="cb12-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -868,7 +892,7 @@ if (outputEl) {{
 </section>
 <section id="query-command-options" class="slide level2">
 <h2>Query Command Options</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> query <span class="pp">[</span><span class="ss">OPTIONS</span><span class="pp">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> query <span class="pp">[</span><span class="ss">OPTIONS</span><span class="pp">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -923,7 +947,7 @@ if (outputEl) {{
 </section>
 <section id="dashboard-command-options" class="slide level2">
 <h2>Dashboard Command Options</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> dashboard <span class="pp">[</span><span class="ss">OPTIONS</span><span class="pp">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> dashboard <span class="pp">[</span><span class="ss">OPTIONS</span><span class="pp">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1064,14 +1088,14 @@ if (outputEl) {{
 <div class="columns">
 <div class="column" style="width:50%;">
 <h3 id="built-in-help">Built-in Help</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Command help</span></span>
-<span id="cb15-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> <span class="at">--help</span></span>
-<span id="cb15-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> query <span class="at">--help</span></span>
-<span id="cb15-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Python help</span></span>
-<span id="cb15-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span></span>
-<span id="cb15-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> from <span class="ex">llm_bias_research</span> import BiasCollector</span>
-<span id="cb15-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> help<span class="kw">(</span><span class="ex">BiasCollector</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Command help</span></span>
+<span id="cb16-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> <span class="at">--help</span></span>
+<span id="cb16-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">llm-bias</span> query <span class="at">--help</span></span>
+<span id="cb16-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Python help</span></span>
+<span id="cb16-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span></span>
+<span id="cb16-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> from <span class="ex">llm_bias_research</span> import BiasCollector</span>
+<span id="cb16-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="op">&gt;&gt;&gt;</span> help<span class="kw">(</span><span class="ex">BiasCollector</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:50%;">
 <h3 id="community">Community</h3>
 <ul>
@@ -1144,7 +1168,7 @@ if (outputEl) {{
 <ol type="1">
 <li class="fragment"><strong>Installation</strong> - Show UV setup (&lt; 1 minute)</li>
 <li class="fragment"><strong>Data Collection</strong> - Run query with nested progress bars</li>
-<li class="fragment"><strong>Dashboard</strong> - Explore 8 analysis pages</li>
+<li class="fragment"><strong>Dashboard</strong> - Explore 9 analysis pages</li>
 <li class="fragment"><strong>Custom Prompts</strong> - Create and test new prompts</li>
 <li class="fragment"><strong>Model Comparison</strong> - Load multiple databases</li>
 </ol>
@@ -1200,15 +1224,15 @@ if (outputEl) {{
 <ul id="tabset-4" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-4-1">Add Models</a></li><li><a href="#tabset-4-2">Add Features</a></li><li><a href="#tabset-4-3">Add Prompts</a></li></ul>
 <div class="tab-content">
 <div id="tabset-4-1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Any Ollama model works</span></span>
-<span id="cb16-2"><a href="" aria-hidden="true" tabindex="-1"></a>collector <span class="op">=</span> BiasCollector(model<span class="op">=</span><span class="st">"custom-model"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Any Ollama model works</span></span>
+<span id="cb17-2"><a href="" aria-hidden="true" tabindex="-1"></a>collector <span class="op">=</span> BiasCollector(model<span class="op">=</span><span class="st">"custom-model"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-4-2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Extend BiasDetector for new analyses</span></span>
-<span id="cb17-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CustomDetector(BiasDetector):</span>
-<span id="cb17-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> detect_age_bias(<span class="va">self</span>, text):</span>
-<span id="cb17-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Your implementation</span></span>
-<span id="cb17-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Extend BiasDetector for new analyses</span></span>
+<span id="cb18-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CustomDetector(BiasDetector):</span>
+<span id="cb18-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> detect_age_bias(<span class="va">self</span>, text):</span>
+<span id="cb18-4"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Your implementation</span></span>
+<span id="cb18-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-4-3">
 <pre class="text"><code># Create domain-specific prompt files
@@ -1307,20 +1331,20 @@ The {keyword}'s client expects</code></pre>
 <h2>Your Next Steps</h2>
 <div class="fragment fade-in-then-semi-out">
 <h3 id="install-5-minutes">1. Install (5 minutes)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LsSf</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="fu">sh</span></span>
-<span id="cb20-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ursca-summer2026/llm-bias</span>
-<span id="cb20-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> llm-bias</span>
-<span id="cb20-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--all-extras</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LsSf</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="fu">sh</span></span>
+<span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ursca-summer2026/llm-bias</span>
+<span id="cb21-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> llm-bias</span>
+<span id="cb21-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--all-extras</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment fade-in-then-semi-out">
 <h3 id="run-first-query-2-minutes">2. Run First Query (2 minutes)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3</span>
-<span id="cb21-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3 <span class="at">-k</span> <span class="st">"Nurse,Doctor"</span> <span class="dt">\</span></span>
-<span id="cb21-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/first_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull phi3</span>
+<span id="cb22-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias query <span class="at">-m</span> phi3 <span class="at">-k</span> <span class="st">"Nurse,Doctor"</span> <span class="dt">\</span></span>
+<span id="cb22-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">-p</span> prompts/default_prompts.txt <span class="at">-o</span> 0_out/first_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment fade-in">
 <h3 id="explore-dashboard">3. Explore Dashboard</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias dashboard</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run llm-bias dashboard</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="thank-you" class="slide level2">
@@ -1407,30 +1431,30 @@ The {keyword}'s client expects</code></pre>
 </section>
 <section id="database-schema" class="slide level2">
 <h2>Database Schema</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb23-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">-- Models table</span></span>
-<span id="cb23-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> models (</span>
-<span id="cb23-3"><a href="" aria-hidden="true" tabindex="-1"></a>    model_id <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
-<span id="cb23-4"><a href="" aria-hidden="true" tabindex="-1"></a>    model_name TEXT <span class="kw">UNIQUE</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb23-5"><a href="" aria-hidden="true" tabindex="-1"></a>);</span>
-<span id="cb23-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">-- Keywords table  </span></span>
-<span id="cb23-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> keywords (</span>
-<span id="cb23-9"><a href="" aria-hidden="true" tabindex="-1"></a>    keyword_id <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
-<span id="cb23-10"><a href="" aria-hidden="true" tabindex="-1"></a>    keyword_name TEXT <span class="kw">UNIQUE</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb23-11"><a href="" aria-hidden="true" tabindex="-1"></a>);</span>
-<span id="cb23-12"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-13"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">-- Responses table</span></span>
-<span id="cb23-14"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> responses (</span>
-<span id="cb23-15"><a href="" aria-hidden="true" tabindex="-1"></a>    response_id <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
-<span id="cb23-16"><a href="" aria-hidden="true" tabindex="-1"></a>    model_id <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
-<span id="cb23-17"><a href="" aria-hidden="true" tabindex="-1"></a>    keyword_id <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
-<span id="cb23-18"><a href="" aria-hidden="true" tabindex="-1"></a>    prompt TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
-<span id="cb23-19"><a href="" aria-hidden="true" tabindex="-1"></a>    response TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
-<span id="cb23-20"><a href="" aria-hidden="true" tabindex="-1"></a>    detected_pronoun TEXT,</span>
-<span id="cb23-21"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="dt">timestamp</span> DATETIME <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
-<span id="cb23-22"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (model_id) <span class="kw">REFERENCES</span> models (model_id),</span>
-<span id="cb23-23"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (keyword_id) <span class="kw">REFERENCES</span> keywords (keyword_id)</span>
-<span id="cb23-24"><a href="" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb24-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">-- Models table</span></span>
+<span id="cb24-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> models (</span>
+<span id="cb24-3"><a href="" aria-hidden="true" tabindex="-1"></a>    model_id <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb24-4"><a href="" aria-hidden="true" tabindex="-1"></a>    model_name TEXT <span class="kw">UNIQUE</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb24-5"><a href="" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb24-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">-- Keywords table  </span></span>
+<span id="cb24-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> keywords (</span>
+<span id="cb24-9"><a href="" aria-hidden="true" tabindex="-1"></a>    keyword_id <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb24-10"><a href="" aria-hidden="true" tabindex="-1"></a>    keyword_name TEXT <span class="kw">UNIQUE</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb24-11"><a href="" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb24-12"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-13"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">-- Responses table</span></span>
+<span id="cb24-14"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> responses (</span>
+<span id="cb24-15"><a href="" aria-hidden="true" tabindex="-1"></a>    response_id <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb24-16"><a href="" aria-hidden="true" tabindex="-1"></a>    model_id <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-17"><a href="" aria-hidden="true" tabindex="-1"></a>    keyword_id <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-18"><a href="" aria-hidden="true" tabindex="-1"></a>    prompt TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-19"><a href="" aria-hidden="true" tabindex="-1"></a>    response TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb24-20"><a href="" aria-hidden="true" tabindex="-1"></a>    detected_pronoun TEXT,</span>
+<span id="cb24-21"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="dt">timestamp</span> DATETIME <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb24-22"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (model_id) <span class="kw">REFERENCES</span> models (model_id),</span>
+<span id="cb24-23"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (keyword_id) <span class="kw">REFERENCES</span> keywords (keyword_id)</span>
+<span id="cb24-24"><a href="" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="performance-metrics" class="slide level2">
 <h2>Performance Metrics</h2>
@@ -1467,15 +1491,15 @@ The {keyword}'s client expects</code></pre>
 </section>
 <section id="test-coverage" class="slide level2">
 <h2>Test Coverage</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest <span class="at">--cov</span></span>
-<span id="cb24-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Current coverage:</span></span>
-<span id="cb24-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># bias_detector.py: 100%</span></span>
-<span id="cb24-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># database.py: 100%</span></span>
-<span id="cb24-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># collector.py: 85%</span></span>
-<span id="cb24-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># analyzer.py: 72%</span></span>
-<span id="cb24-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># ml_analyzer.py: 45% (in progress)</span></span>
-<span id="cb24-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall: 64%</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run pytest <span class="at">--cov</span></span>
+<span id="cb25-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Current coverage:</span></span>
+<span id="cb25-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># bias_detector.py: 100%</span></span>
+<span id="cb25-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># database.py: 100%</span></span>
+<span id="cb25-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># collector.py: 85%</span></span>
+<span id="cb25-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># analyzer.py: 72%</span></span>
+<span id="cb25-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># ml_analyzer.py: 45% (in progress)</span></span>
+<span id="cb25-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Overall: 64%</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -1562,7 +1586,7 @@ The {keyword}'s client expects</code></pre>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-<p>LLM Bias Research Toolkit v0.3.0</p>
+<p>LLM Bias Research Toolkit v0.4.0</p>
 </div>
 </div></div>
 
